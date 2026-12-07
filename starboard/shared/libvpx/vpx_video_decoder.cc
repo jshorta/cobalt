@@ -234,9 +234,11 @@ void VpxVideoDecoder::DecodeOneBuffer(
   // Create a VideoFrame from decoded frame data. The data is in YV12 format.
   // Each component of a pixel takes one byte and they are in their own planes.
   // UV planes have half resolution both vertically and horizontally.
+  // Use the size of the decoded image rather than the container's frame size,
+  // as the VP9 stream can change its resolution without a container change.
   scoped_refptr<CpuVideoFrame> frame = CpuVideoFrame::CreateYV12Frame(
-      vpx_image->bit_depth, current_frame_size_.width,
-      current_frame_size_.height, vpx_image->stride[VPX_PLANE_Y],
+      vpx_image->bit_depth, static_cast<int>(vpx_image->d_w),
+      static_cast<int>(vpx_image->d_h), vpx_image->stride[VPX_PLANE_Y],
       vpx_image->stride[VPX_PLANE_U], timestamp, vpx_image->planes[VPX_PLANE_Y],
       vpx_image->planes[VPX_PLANE_U], vpx_image->planes[VPX_PLANE_V]);
   if (output_mode_ == kSbPlayerOutputModeDecodeToTexture) {

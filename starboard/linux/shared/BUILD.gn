@@ -320,6 +320,7 @@ source_set("starboard_platform_tests") {
   sources = media_tests_sources + player_tests_sources + [
               "//starboard/linux/shared/low_memory_kill_test.cc",
               "//starboard/shared/ffmpeg/ffmpeg_audio_decoder_test.cc",
+              "//starboard/shared/libvpx/vpx_video_decoder_test.cc",
             ]
 
   configs += [ "//starboard/build/config:starboard_implementation" ]
